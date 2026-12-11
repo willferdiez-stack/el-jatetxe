@@ -13,9 +13,12 @@ async function fetchRecipes(senalDeCancelacion) {
 
         return data.recipes;
 
-    } catch (e) {
-        console.error(e);
-        throw e;
+    } catch (error) {
+        if (error.name !== "AbortError") {
+            console.error(error);
+        }
+
+        throw error;
     }
 }
 
