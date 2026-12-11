@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { fetchRecipes } from './services/apiService.js';
+import { Outlet } from 'react-router';
 import './App.css';
 import Header from './components/Header/Header.jsx';
 import Footer from './components/Footer/Footer.jsx';
-import RecipeList from './components/RecipeList/RecipeList.jsx';
 
 function App() {
   const [recetas, setRecetas] = useState([]);
@@ -32,14 +32,10 @@ function App() {
   return (
     <>
       <Header />
-      <p>¿Qué cocinamos hoy?</p>
-      <p> Recetas dispinibles: {recetas.length}</p>
-      <ul>
-        <RecipeList recetasParaMostrar={recetas} />
-      </ul>
+      <Outlet context={recetas} />
       <Footer />
     </>
-  )
+  );
 }
 
 
