@@ -6,7 +6,12 @@ function DetallesReceta() {
     const parametros = useParams(); //Saca los datos de la receta que hemos pulsado
     const idReceta = Number(parametros.id);
 
-    const recetasRecibidas = useOutletContext();
+    const datosRecibidos = useOutletContext();
+
+    const recetasRecibidas = datosRecibidos.recetas;
+    const favoritosRecibidos = datosRecibidos.favoritos;
+    const añadirFavorito = datosRecibidos.añadirFavorito;
+    const eliminarFavorito = datosRecibidos.eliminarFavorito;
 
     function comprobarId(receta) { //El receta que recibe es recetasRecibiddas
         return receta.id === idReceta;
@@ -21,11 +26,33 @@ function DetallesReceta() {
     const listaIngredientes = recetaEncontrada.ingredients.map(crearElementoIngrediente); //Esto saca la lista de ingredientes
     const listaInstrucciones = recetaEncontrada.instructions.map(crearElementoInstrucciones); //Esto saca las instrucciones
 
+    function cambiarFavorito() {
+
+        if (esFavorita) {
+            eliminarFavorito(idReceta);
+        } else {
+            añadirFavorito(idReceta);
+        }
+    }
+
+    const esFavorita = favoritosRecibidos.includes(idReceta);
+
+    let textoBoton = "Añadir a favoritos";
+
+    if (esFavorita) {
+        textoBoton = "Eliminar de favoritos";
+    }
+
     return (
         <main>
-            <p>ID de la receta: {idReceta}</p>
             <h2>{recetaEncontrada.name}</h2>
+
+            <button onClick={cambiarFavorito}>
+                {textoBoton}
+            </button>
+
             <img src={recetaEncontrada.image} alt={recetaEncontrada.name} />
+            
             <p>Dificultad: {recetaEncontrada.difficulty}</p>
             <p>Tipo de cocina: {recetaEncontrada.cuisine}</p>
             <p>Valoración: {recetaEncontrada.rating}</p>

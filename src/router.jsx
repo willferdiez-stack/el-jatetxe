@@ -3,6 +3,7 @@ import App from './App.jsx';
 import Inicio from './pages/Inicio/Inicio.jsx';
 import Recetas from './pages/Recetas/Recetas.jsx';
 import DetallesReceta from './pages/DetallesReceta/DetallesReceta.jsx';
+import Favoritos from './pages/Favoritos/Favoritos.jsx';
 
 const router = createBrowserRouter([
     {
@@ -20,6 +21,10 @@ const router = createBrowserRouter([
             {
                 path: "recetas/:id",
                 element: <DetallesReceta />
+            },
+            {
+                path: "favoritos",
+                element: <Favoritos />
             }
         ]
     }

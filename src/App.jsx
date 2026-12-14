@@ -7,6 +7,9 @@ import Footer from './components/Footer/Footer.jsx';
 
 function App() {
   const [recetas, setRecetas] = useState([]);
+  const [favoritos, setFavoritos] = useState(recuperarFavoritos);
+  const [cargando, setCargando] = useState(true);
+  const [errorConexion, setErrorConexion] = useState(false);
 
   useEffect(() => {
 
@@ -16,9 +19,14 @@ function App() {
       try {
         const recetasRecibidas = await fetchRecipes(controlador.signal);
         setRecetas(recetasRecibidas);
+
+        setCargando(false);
+
       } catch (error) {
         if (error.name !== "AbortError") {
           console.error(error);
+          setCargando(false);
+          setErrorConexion(true);
         }
       }
     }
@@ -29,15 +37,87 @@ function App() {
 
   }, []);
 
+  useEffect(function guardarFavoritos() {
+
+    const favoritosEnTexto = JSON.stringify(favoritos);
+
+    localStorage.setItem("favoritos", favoritosEnTexto);
+
+  }, [favoritos]);
+
+  function añadirFavorito(idReceta) {
+
+    if (!favoritos.includes(idReceta)) {
+
+      const nuevosFavoritos = [...favoritos];
+
+      nuevosFavoritos.push(idReceta);
+
+      setFavoritos(nuevosFavoritos);
+    }
+  }
+
+  function eliminarFavorito(idReceta) {
+
+    function comprobarFavorito(idFavorito) {
+      return idFavorito !== idReceta;
+    }
+
+    const nuevosFavoritos = favoritos.filter(comprobarFavorito);
+
+    setFavoritos(nuevosFavoritos);
+  }
+
+  const datosCompartidos = {
+    recetas: recetas,
+    favoritos: favoritos,
+    añadirFavorito: añadirFavorito,
+    eliminarFavorito: eliminarFavorito
+  };
+
+  if (cargando) {
+    return (
+      <>
+        <Header />
+        <main>
+          <p>Cargando recetas...</p>
+        </main>
+        <Footer />
+      </>
+    );
+  }
+
+  if (errorConexion) {
+    return (
+      <>
+        <Header />
+        <main>
+          <p>No se han podido descargar las recetas.</p>
+          <p>Comprueba tu conexión a Internet.</p>
+        </main>
+        <Footer />
+      </>
+    );
+  }
+
   return (
     <>
       <Header />
-      <Outlet context={recetas} />
+      <Outlet context={datosCompartidos} />
       <Footer />
     </>
   );
 }
 
+function recuperarFavoritos() {
 
+  const favoritosGuardados = localStorage.getItem("favoritos");
+
+  if (favoritosGuardados === null) {
+    return [];
+  }
+
+  return JSON.parse(favoritosGuardados);
+}
 
 export default App

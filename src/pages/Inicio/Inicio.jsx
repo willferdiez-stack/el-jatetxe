@@ -3,7 +3,9 @@ import { useOutletContext } from 'react-router';
 import RecipeList from '../../components/RecipeList/RecipeList.jsx';
 
 function Inicio() {
-    const recetasRecibidas = useOutletContext();
+    const datosRecibidos = useOutletContext();
+
+    const recetasRecibidas = datosRecibidos.recetas;
 
     const recetasOrdenadas = [...recetasRecibidas]; //Nuevo array desde el original
 

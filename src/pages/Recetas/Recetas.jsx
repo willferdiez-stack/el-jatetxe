@@ -5,7 +5,9 @@ import { useState } from 'react';
 
 function Recetas() {
 
-    const recetasRecibidas = useOutletContext();
+    const datosRecibidos = useOutletContext();
+
+    const recetasRecibidas = datosRecibidos.recetas;
 
     const [textoBusqueda, setTextoBusqueda] = useState("");
     const [dificultadSeleccionada, setDificultadSeleccionada] = useState("");
@@ -103,8 +105,6 @@ function Recetas() {
                 <option value="">Todos los tipos de cocina</option>
                 {opcionesCocina}
             </select>
-
-            <p>Estás buscando: {textoBusqueda}</p>
 
             <p>Recetas disponibles: {recetasFiltradas.length}</p>
 
