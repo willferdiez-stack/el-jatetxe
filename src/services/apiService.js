@@ -1,4 +1,4 @@
-const API_URL = "https://dummyjson.com/recipes";
+const API_URL = "https://dummyjson.com/recipes?limit=0";
 
 async function fetchRecipes(senalDeCancelacion) {
     try {
