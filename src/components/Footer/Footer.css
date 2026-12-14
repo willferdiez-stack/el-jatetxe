@@ -1,0 +1,11 @@
+.footer {
+    background-color: var(--color-secundario);
+    color: var(--color-tarjeta);
+    text-align: center;
+    padding: 24px;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 14px;
+}

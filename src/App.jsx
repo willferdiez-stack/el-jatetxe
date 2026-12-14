@@ -1,122 +1,125 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState, useEffect } from 'react';
+import { fetchRecipes } from './services/apiService.js';
+import { Outlet } from 'react-router';
+import './App.css';
+import Header from './components/Header/Header.jsx';
+import Footer from './components/Footer/Footer.jsx';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [recetas, setRecetas] = useState([]);
+  const [favoritos, setFavoritos] = useState(recuperarFavoritos);
+  const [cargando, setCargando] = useState(true);
+  const [errorConexion, setErrorConexion] = useState(false);
+
+  useEffect(() => {
+
+    const controlador = new AbortController();
+
+    async function cargarRecetas() {
+      try {
+        const recetasRecibidas = await fetchRecipes(controlador.signal);
+        setRecetas(recetasRecibidas);
+
+        setCargando(false);
+
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          console.error(error);
+          setCargando(false);
+          setErrorConexion(true);
+        }
+      }
+    }
+
+    cargarRecetas();
+
+    return () => controlador.abort();
+
+  }, []);
+
+  useEffect(function guardarFavoritos() {
+
+    const favoritosEnTexto = JSON.stringify(favoritos);
+
+    localStorage.setItem("favoritos", favoritosEnTexto);
+
+  }, [favoritos]);
+
+  function añadirFavorito(idReceta) {
+
+    if (!favoritos.includes(idReceta)) {
+
+      const nuevosFavoritos = [...favoritos];
+
+      nuevosFavoritos.push(idReceta);
+
+      setFavoritos(nuevosFavoritos);
+    }
+  }
+
+  function eliminarFavorito(idReceta) {
+
+    function comprobarFavorito(idFavorito) {
+      return idFavorito !== idReceta;
+    }
+
+    const nuevosFavoritos = favoritos.filter(comprobarFavorito);
+
+    setFavoritos(nuevosFavoritos);
+  }
+
+  const datosCompartidos = {
+    recetas: recetas,
+    favoritos: favoritos,
+    añadirFavorito: añadirFavorito,
+    eliminarFavorito: eliminarFavorito
+  };
+
+  if (cargando) {
+    return (
+      <>
+        <Header />
+        <main className="estado-aplicacion">
+          <h2>Cargando recetas...</h2>
+          <p>Estamos preparando algo delicioso.</p>
+        </main>
+        <Footer />
+      </>
+    );
+  }
+
+  if (errorConexion) {
+    return (
+      <>
+        <Header />
+        <main className="estado-aplicacion">
+          <h2>¡Algo se nos ha quemado!</h2>
+          <p>No se han podido descargar las recetas.</p>
+          <p>Comprueba tu conexión a Internet e inténtalo de nuevo.</p>
+        </main>
+        <Footer />
+      </>
+    );
+  }
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <Header />
+      <Outlet context={datosCompartidos} />
+      <Footer />
     </>
-  )
+  );
+}
+
+function recuperarFavoritos() {
+
+  const favoritosGuardados = localStorage.getItem("favoritos");
+
+  if (favoritosGuardados === null) {
+    return [];
+  }
+
+  return JSON.parse(favoritosGuardados);
 }
 
 export default App

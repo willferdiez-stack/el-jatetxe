@@ -1,0 +1,74 @@
+.inicio-hero {
+    background-color: var(--color-secundario);
+
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        url("../../assets/MesaPortada.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: var(--color-tarjeta);
+    border-radius: 16px;
+    padding: 48px 24px;
+    text-align: center;
+}
+
+.inicio-hero h2 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin: 0 0 20px;
+}
+
+.inicio-hero p {
+    font-size: 18px;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+.inicio-hero a {
+    display: inline-block;
+    background-color: var(--color-principal);
+    color: var(--color-tarjeta);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.inicio-hero a:hover {
+    background-color: var(--color-texto);
+}
+
+.inicio-populares {
+    margin-top: 40px;
+}
+
+.inicio-populares>h2 {
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.inicio-populares>p {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+
+/* Tablets y ordenadores */
+
+@media (min-width: 768px) {
+
+    .inicio-hero {
+        padding: 80px 40px;
+    }
+
+    .inicio-hero h2 {
+        font-size: 48px;
+    }
+
+    .inicio-populares>h2 {
+        font-size: 36px;
+    }
+}
