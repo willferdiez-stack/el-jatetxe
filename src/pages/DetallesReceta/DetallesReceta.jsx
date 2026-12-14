@@ -1,5 +1,6 @@
 import './DetallesReceta.css';
 import { useParams, useOutletContext } from 'react-router';
+import { traducirDificultad } from '../../utils/traducciones.js';
 
 function DetallesReceta() {
 
@@ -20,7 +21,12 @@ function DetallesReceta() {
     const recetaEncontrada = recetasRecibidas.find(comprobarId);
 
     if (!recetaEncontrada) {
-        return <p>Receta no disponible.</p>;
+        return (
+            <main className="estado-aplicacion">
+                <h2>Receta no disponible</h2>
+                <p>No hemos encontrado la receta que buscas.</p>
+            </main>
+        );
     }
 
     const listaIngredientes = recetaEncontrada.ingredients.map(crearElementoIngrediente); //Esto saca la lista de ingredientes
@@ -44,35 +50,62 @@ function DetallesReceta() {
     }
 
     return (
-        <main>
+        <main className="detalle-receta">
+
             <h2>{recetaEncontrada.name}</h2>
 
-            <button onClick={cambiarFavorito}>
-                {textoBoton}
-            </button>
+            <section className="detalle-cabecera">
 
-            <img src={recetaEncontrada.image} alt={recetaEncontrada.name} />
-            
-            <p>Dificultad: {recetaEncontrada.difficulty}</p>
-            <p>Tipo de cocina: {recetaEncontrada.cuisine}</p>
-            <p>Valoración: {recetaEncontrada.rating}</p>
-            <p>Número de valoraciones: {recetaEncontrada.reviewCount}</p>
-            <p>Tiempo de preparación: {recetaEncontrada.prepTimeMinutes} minutos</p>
-            <p>Tiempo de cocinado: {recetaEncontrada.cookTimeMinutes} minutos</p>
-            <p>Número de raciones: {recetaEncontrada.servings}</p>
-            <p>Calorías por ración: {recetaEncontrada.caloriesPerServing}</p>
+                <img
+                    className="detalle-imagen"
+                    src={recetaEncontrada.image}
+                    alt={recetaEncontrada.name}
+                />
 
-            <h3>Ingredientes</h3>
+                <div className="detalle-info">
 
-            <ul>
-                {listaIngredientes}
-            </ul>
+                    <h3>Sobre esta receta</h3>
 
-            <h3>Instrucciones</h3>
+                    <p>Tipo de cocina: {recetaEncontrada.cuisine}</p>
+                    <p>★ {recetaEncontrada.rating} ({recetaEncontrada.reviewCount} valoraciones)</p>
+                    <p>Dificultad: {traducirDificultad(recetaEncontrada.difficulty)}</p>
+                    <p>Tiempo de preparación: {recetaEncontrada.prepTimeMinutes} minutos</p>
+                    <p>Tiempo de cocinado: {recetaEncontrada.cookTimeMinutes} minutos</p>
+                    <p>Número de raciones: {recetaEncontrada.servings}</p>
+                    <p>Calorías por ración: {recetaEncontrada.caloriesPerServing}</p>
 
-            <ol>
-                {listaInstrucciones}
-            </ol>
+                    <button onClick={cambiarFavorito}>
+                        {textoBoton}
+                    </button>
+
+                </div>
+
+            </section>
+
+            <section className="detalle-elaboracion">
+
+                <div className="detalle-ingredientes">
+
+                    <h3>Ingredientes</h3>
+
+                    <ul>
+                        {listaIngredientes}
+                    </ul>
+
+                </div>
+
+                <div className="detalle-instrucciones">
+
+                    <h3>Instrucciones</h3>
+
+                    <ol>
+                        {listaInstrucciones}
+                    </ol>
+
+                </div>
+
+            </section>
+
         </main>
     );
 }

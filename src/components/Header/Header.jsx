@@ -1,5 +1,5 @@
 import './Header.css';
-import { Link } from 'react-router';
+import { NavLink } from 'react-router';
 
 function Header() {
     return (
@@ -7,9 +7,9 @@ function Header() {
             <h1>EL JATETXE</h1>
 
             <nav>
-                <Link to="/">Inicio</Link>
-                <Link to="/recetas">Recetas</Link>
-                <Link to="/favoritos">Favoritos</Link>
+                <NavLink to="/" end>Inicio</NavLink>
+                <NavLink to="/recetas">Recetas</NavLink>
+                <NavLink to="/favoritos">Favoritos</NavLink>
             </nav>
         </header>
     );

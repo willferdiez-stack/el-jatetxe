@@ -1,0 +1,27 @@
+/* Móviles */
+
+.recipe-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+
+/* Tablets */
+
+@media (min-width: 768px) {
+
+    .recipe-list {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+/* Ordenadores */
+
+@media (min-width: 1024px) {
+
+    .recipe-list {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}

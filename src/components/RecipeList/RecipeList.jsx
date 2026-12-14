@@ -11,7 +11,7 @@ function RecipeList(props) {
 
     // Mostrar los elementos
     return (
-        <section>
+        <section className="recipe-list">
             {listaRecetas}
         </section>
     );

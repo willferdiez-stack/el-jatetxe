@@ -22,7 +22,7 @@ function Favoritos() {
     }
 
     return (
-        <main>
+        <main className="favoritos">
             <h2>Mis recetas favoritas</h2>
             <p>Aquí encontrarás todas tus recetas guardadas.</p>
 

@@ -1,0 +1,47 @@
+:root {
+    --color-fondo: #F5EBDD;
+    --color-principal: #B34D2E;
+    --color-secundario: #596B40;
+    --color-texto: #302820;
+    --color-tarjeta: #FFFFFF;
+    --color-borde: #E5DDD0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}

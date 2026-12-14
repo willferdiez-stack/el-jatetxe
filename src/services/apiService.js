@@ -9,7 +9,6 @@ async function fetchRecipes(senalDeCancelacion) {
         }
 
         const data = await result.json();
-        console.log(data);
 
         return data.recipes;
 

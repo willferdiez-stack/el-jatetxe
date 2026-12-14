@@ -79,8 +79,9 @@ function App() {
     return (
       <>
         <Header />
-        <main>
-          <p>Cargando recetas...</p>
+        <main className="estado-aplicacion">
+          <h2>Cargando recetas...</h2>
+          <p>Estamos preparando algo delicioso.</p>
         </main>
         <Footer />
       </>
@@ -91,9 +92,10 @@ function App() {
     return (
       <>
         <Header />
-        <main>
+        <main className="estado-aplicacion">
+          <h2>¡Algo se nos ha quemado!</h2>
           <p>No se han podido descargar las recetas.</p>
-          <p>Comprueba tu conexión a Internet.</p>
+          <p>Comprueba tu conexión a Internet e inténtalo de nuevo.</p>
         </main>
         <Footer />
       </>

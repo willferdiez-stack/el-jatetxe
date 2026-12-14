@@ -81,30 +81,34 @@ function Recetas() {
             <h2>Todas nuestras recetas</h2>
             <p>Encuentra tu próxima receta favorita.</p>
 
-            <input
-                type="text"
-                placeholder="Buscar receta..."
-                value={textoBusqueda}
-                onChange={actualizarBusqueda}
-            />
+            <div className="filtros-recetas">
 
-            <select
-                value={dificultadSeleccionada}
-                onChange={actualizarDificultad}
-            >
-                <option value="">Todas las dificultades</option>
-                <option value="Easy">Fácil</option>
-                <option value="Medium">Media</option>
-                <option value="Hard">Difícil</option>
-            </select>
+                <input
+                    type="text"
+                    placeholder="Buscar receta..."
+                    value={textoBusqueda}
+                    onChange={actualizarBusqueda}
+                />
 
-            <select
-                value={cocinaSeleccionada}
-                onChange={actualizarCocina}
-            >
-                <option value="">Todos los tipos de cocina</option>
-                {opcionesCocina}
-            </select>
+                <select
+                    value={dificultadSeleccionada}
+                    onChange={actualizarDificultad}
+                >
+                    <option value="">Todas las dificultades</option>
+                    <option value="Easy">Fácil</option>
+                    <option value="Medium">Media</option>
+                    <option value="Hard">Difícil</option>
+                </select>
+
+                <select
+                    value={cocinaSeleccionada}
+                    onChange={actualizarCocina}
+                >
+                    <option value="">Todos los tipos de cocina</option>
+                    {opcionesCocina}
+                </select>
+
+            </div>
 
             <p>Recetas disponibles: {recetasFiltradas.length}</p>
 
